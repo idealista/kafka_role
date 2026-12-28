@@ -5,6 +5,13 @@ This project adheres to [Semantic Versioning](http://semver.org/) and [Keep a ch
 
 ## [Unreleased](https://github.com/idealista/kafka_role/tree/develop)
 
+## Fixed
+
+- Use `--bootstrap-server` instead of the removed `--zookeeper` option when altering or deleting topics on Kafka 3.0+
+- Start controller-only and broker-only KRaft nodes with `controller.properties` / `broker.properties`
+- Do not wait for the client listener on controller-only KRaft nodes
+- Normalize compound ACL operation names (`DESCRIBE_CONFIGS` -> `DescribeConfigs`) when removing ACLs
+
 ## [3.2.0](https://github.com/idealista/kafka_role/tree/3.2.0) (2026-04-06)
 
 ## Added
