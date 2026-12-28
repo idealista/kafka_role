@@ -35,9 +35,9 @@
         {%- for host in acl.hosts %} --{{ acl.permission_type|lower }}-host '{{ host }}'{% endfor %}
     {%- endif %}
 {%- endif %}
-{# Operations #}
+{# Operations: kafka-acls.sh --list prints DESCRIBE_CONFIGS, but --operation only accepts DescribeConfigs #}
 {%- if acl.operations is string %}
- --operation '{{ acl.operations }}'
+ --operation '{{ acl.operations.split("_") | map("capitalize") | join("") if "_" in acl.operations else acl.operations }}'
 {%- else %}
-    {%- for operation in acl.operations %} --operation '{{ operation }}'{% endfor %}
+    {%- for operation in acl.operations %} --operation '{{ operation.split("_") | map("capitalize") | join("") if "_" in operation else operation }}'{% endfor %}
 {%- endif %}

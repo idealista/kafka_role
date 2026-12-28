@@ -26,3 +26,4 @@
   when:
     - kafka_service_enabled
     - kafka_service_state == "started"
+    - not kafka_use_kraft or 'broker' in kafka_process_roles | lower

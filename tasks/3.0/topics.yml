@@ -35,7 +35,7 @@
     - name: KAFKA | Remove kafka topics
       ansible.builtin.command: >
         {{ kafka_install_path }}/bin/kafka-topics.sh
-        --zookeeper {{ kafka_zookeeper_hosts | join(',') }}
+        --bootstrap-server 0.0.0.0:{{ kafka_port }}
         --topic {{ item }}
         --delete
         --if-exists
@@ -102,7 +102,7 @@
     - name: KAFKA | Alter kafka topics
       ansible.builtin.command: >
         {{ kafka_install_path }}/bin/kafka-topics.sh
-        --zookeeper {{ kafka_zookeeper_hosts | join(',') }}
+        --bootstrap-server 0.0.0.0:{{ kafka_port }}
         --topic {{ item.name }}
         --partitions {{ item.partitions }}
         --alter
